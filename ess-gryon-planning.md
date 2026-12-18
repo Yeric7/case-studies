@@ -1,6 +1,6 @@
 # Planning app for a Swiss ski school
 
-ESS Gryon, Swiss Ski School. Paid engagement since September 2026, still running.
+ESS Gryon, Swiss Ski School. Paid work since September 2026, still running.
 I was product owner and designer, and built it with AI coding agents (Claude Code and Codex).
 The full design case study is on [yeric.ch/projects/ess-gryon](https://yeric.ch/projects/ess-gryon).
 
@@ -20,19 +20,19 @@ Instructors use it on their phone. They see their own schedule, with an offline 
 
 ## Decisions
 
-The office knew the old grid by heart, so the new one keeps its layout and colours. The change is underneath: the catch-all text fields became real records for families, students, lessons, group weeks and payments.
+The office knew the old grid by heart, so the new one keeps its layout and colours. Underneath, the catch-all text fields became records for families, students, lessons, group weeks and payments.
 
-The director's first review produced 25 complaints. Traced back, they came from five causes. Group lessons, for example, did not exist as an object, and one lesson had three different screens. Fixing the causes changed the navigation and the data model.
+The director's first review raised 25 complaints, which came down to five causes. Group lessons, for example, did not exist as an object, and one lesson had three different screens. Fixing the causes changed the navigation and the data model.
 
 Before the office entered real families, a second model reviewed the data model. It found three competing ways of storing a client, and an age stored where a birth date belonged. We rebuilt the model at that point, while it was still cheap to do.
 
-Security is sized for a ski school: accounts by invitation only, two-factor login for the office, instructors who see only their own lessons and students, GPS data removed from photos, hosting in the EU.
+Security matches what a ski school needs: accounts by invitation only, two-factor login for the office, instructors seeing only their own lessons and students, GPS data removed from photos, and hosting in the EU.
 
 ## Working with the agents
 
 One thread kept the project context. Separate threads handled topics such as the data model or the design system, and build agents worked on my machine. The agents had written rules, as a developer joining the project would: a naming glossary, 11 architecture decision records, a typed API contract, automated tests and CI. A different model reviewed the code and the data model, read-only. Deploys, merges and deletions needed my approval, and demos never used real data.
 
-I decide, test and direct. I don't review the code line by line.
+I make the decisions, test the work and direct the agents, without reviewing the code line by line.
 
 ## Status
 
@@ -40,6 +40,6 @@ In service for the 2026–27 season, used by the office, the director and more t
 
 ## What I learned
 
-The product was the data model more than the screens. I also learned that an agent asked to design without looking at the live app invents features with complete confidence. Since then, every mockup starts from the live app.
+Getting the data model right mattered more than the screens. I also found that when an agent designs without looking at the live app, it invents features. Now every mockup starts from the live app.
 
 *Screenshots use fictitious data. The code is private; I can demo it in an interview.*

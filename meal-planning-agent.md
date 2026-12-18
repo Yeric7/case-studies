@@ -1,4 +1,4 @@
-# Meal-planning app with a confirm-first agent
+# Meal-planning app with an agent that proposes changes
 
 Personal project for a household of five, since July 2026.
 I designed and built it with AI coding agents.
@@ -13,13 +13,13 @@ The app proposes up to seven suppers from the family's own repertoire. The famil
 
 ## The agent
 
-The chat sees the open screen, the week and what the household likes. Ask it to "replace Thursday's supper with something using the chickpeas we have" and it shows a preview to confirm. It also handles one-off jobs: inventing a supper, importing a recipe from a link, a photo or a PDF, estimating cooking time, and sorting the list by shop aisle.
+The chat sees the open screen, the week and what the household likes. If you ask it to "replace Thursday's supper with something using the chickpeas we have", it shows a preview to confirm. It also handles one-off jobs: inventing a supper, importing a recipe from a link, a photo or a PDF, estimating cooking time, and sorting the list by shop aisle.
 
-Its 10 tools are all read-only, and it gets at most 3 turns of 4 tool calls each. To change anything it has to submit one of 3 kinds of proposal. A person confirms it, then the server checks it against strict rules before saving.
+Its 10 tools are all read-only, and it gets at most 3 turns of 4 tool calls each. To change anything it has to submit one of 3 kinds of proposal. A person confirms it, then the server checks it against its rules before saving.
 
 ## Choosing the model
 
-Routing depends on availability first, then on how sensitive the data is, not on how hard the task is. The main self-hosted agent answers first. After 15 seconds or a failure, free models run in parallel, and a separate model reads photos and PDFs. Chats that carry household context never leave the main agent, and emails, phone numbers and URL parameters are removed before anything goes to a public model.
+Model routing depends on availability first and data sensitivity second, ignoring task difficulty. The main self-hosted agent answers first. After 15 seconds or a failure, free models run in parallel, and a separate model reads photos and PDFs. Chats that carry household context never leave the main agent, and emails, phone numbers and URL parameters are removed before anything goes to a public model.
 
 ## Security
 

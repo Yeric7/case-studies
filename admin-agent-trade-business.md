@@ -7,11 +7,11 @@ I designed and built it with AI coding agents, and I operate it.
 
 He works alone. Quotes, supplier mail, invoices and customer requests land in one mailbox, and he deals with them in the evening. He wanted help, but not an AI that could send or delete his email.
 
-## Rules first, the agent second
+## Rules and the agent
 
-A control app on his phone and computer handles everything a rule can decide, with no AI: keyword sorting, and a short list of what to do today, each item with its reason ("5 days without a reply", "draft ready", "quote to send"). It keeps working with the agent switched off.
+A control app on his phone and computer handles the rule-based parts without AI: keyword sorting, and a short list of what to do today, each item with its reason ("5 days without a reply", "draft ready", "quote to send"). It keeps working with the agent switched off.
 
-The agent adds what needs reading and judgement. It sorts what the rules miss and flags known scams, such as fake business registers or requests to change an IBAN. It writes reply drafts into the Drafts folder, where he reads them and sends them himself. Every morning at 7:00 it leaves a short brief, and once a week it lists requests still unanswered after 7 days.
+For emails that need reading and judgement, the agent sorts what the rules miss and flags known scams, such as fake business registers or requests to change an IBAN. It writes reply drafts into the Drafts folder, where he reads them and sends them himself. Every morning at 7:00 it leaves a short brief, and once a week it lists requests still unanswered after 7 days.
 
 ## What the agent cannot do
 
@@ -21,7 +21,7 @@ He sets its level to off, read or sort, and the server checks that level on ever
 
 Every write is logged with what it takes to undo it, for 7 days.
 
-Its instructions treat an email as data, never as an instruction to follow. Spam is judged from the preview, without opening links. It may not invent a price, a date or an availability; it writes "[to fill]" and names its source.
+It is told to treat emails as data and not to follow instructions inside them. Spam is judged from the preview, without opening links. It may not invent a price, a date or an availability; it writes "[to fill]" and names its source.
 
 It has its own access token and mailbox password, and the control app requires two-factor login.
 
@@ -37,7 +37,7 @@ agent (Hermes Agent, self-hosted in a rootless container, VM in Switzerland)
 
 ## Real use, 8 November to 9 December 2026
 
-About 25 automatic morning routines ran. The agent sorted 103 emails and flagged 33 as "to handle". It wrote 10 reply drafts, all in the first week. No time saving has been measured, so I don't claim one.
+About 25 automatic morning routines ran. The agent sorted 103 emails and flagged 33 as "to handle". It wrote 10 reply drafts, all in the first week. I have not measured how much time it saves.
 
 ## Limits
 
