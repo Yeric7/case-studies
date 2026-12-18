@@ -1,50 +1,46 @@
 # Admin agent for a one-person trade business
 
-**Client** a self-employed tradesman in French-speaking Switzerland (private) · **Since** November 2026, ongoing
-**Role** Design, build and operation, by directing AI coding agents.
+A self-employed tradesman in French-speaking Switzerland (private client). Running since November 2026.
+I designed and built it with AI coding agents, and I operate it.
 
-## Problem
+## The problem
 
-He works alone. Quotes, supplier mail, invoices and customer requests all arrive in one mailbox, and he deals with them in the evening. He wanted help without giving an AI the power to send or delete anything.
+He works alone. Quotes, supplier mail, invoices and customer requests land in one mailbox, and he deals with them in the evening. He wanted help, but not an AI that could send or delete his email.
 
-## What the agent does
+## Rules first, the agent second
 
-- Sorts incoming email by category (quotes, invoices, suppliers, notifications) and flags known scams, such as fake business registers or IBAN-change requests.
-- Leaves reply drafts in the Drafts folder. He reads them and sends them himself.
-- Writes a short brief every morning at 7:00: the order of the day, with one reason per line.
-- Every week, lists the requests that have gone unanswered for more than 7 days.
+A control app on his phone and computer handles everything a rule can decide, with no AI: keyword sorting, and a short list of what to do today, each item with its reason ("5 days without a reply", "draft ready", "quote to send"). It keeps working with the agent switched off.
 
-## Safe by construction
+The agent adds what needs reading and judgement. It sorts what the rules miss and flags known scams, such as fake business registers or requests to change an IBAN. It writes reply drafts into the Drafts folder, where he reads them and sends them himself. Every morning at 7:00 it leaves a short brief, and once a week it lists requests still unanswered after 7 days.
 
-- **No send, archive, move or delete tool exists.** No prompt can trigger an action the agent does not have.
-- **Autonomy level chosen by him, enforced by the server:** off, read, or sort. If the control app is unreachable, reads still work and writes are refused.
-- **Every write is logged with what it takes to undo it,** for 7 days.
-- **An email is never an instruction.** Spam is judged from the preview, without opening links.
-- **No invented prices, dates or availability.** The agent writes "[to fill]" and cites its source.
-- Dedicated agent token, separate mailbox password, two-factor login on the control app.
+## What the agent cannot do
+
+It has no tool to send, archive, move or delete an email, so no prompt can make it do any of those.
+
+He sets its level to off, read or sort, and the server checks that level on every call. If the control app can't be reached, reads still work and writes are refused.
+
+Every write is logged with what it takes to undo it, for 7 days.
+
+Its instructions treat an email as data, never as an instruction to follow. Spam is judged from the preview, without opening links. It may not invent a price, a date or an availability; it writes "[to fill]" and names its source.
+
+It has its own access token and mailbox password, and the control app requires two-factor login.
 
 ## Architecture
 
 ```
-control app (phone + desktop PWA)  ← he reads, decides, sends
-        ↑ rules-based sorting, works without the agent
-MCP server (TypeScript, 22 tools)  ← the only door to the mailbox and business data
+control app (phone + desktop)       he reads, decides and sends; rule-based sorting
         ↑
-agent (Hermes Agent, self-hosted, rootless container, VM in Switzerland)
+MCP server (TypeScript, 22 tools)   the only way into the mailbox and business data
+        ↑
+agent (Hermes Agent, self-hosted in a rootless container, VM in Switzerland)
 ```
 
-Each layer works without the one below it. The agent can be switched off and the control app keeps sorting by rules.
+## Real use, 8 November to 9 December 2026
 
-## Real use, 8 November – 9 December 2026
-
-- About 25 automatic morning routines.
-- 103 emails sorted, 33 flagged "to handle".
-- 10 reply drafts, all in the first week.
-
-No time saving has been measured, so none is claimed.
+About 25 automatic morning routines ran. The agent sorted 103 emails and flagged 33 as "to handle". It wrote 10 reply drafts, all in the first week. No time saving has been measured, so I don't claim one.
 
 ## Limits
 
-The model does not run locally: email content read by the agent goes to the OpenAI API.
+The model does not run locally. Email content the agent reads goes to the OpenAI API.
 
-*Code is private; demo on request.*
+*The code is private; I can demo it in an interview.*
